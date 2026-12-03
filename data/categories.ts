@@ -179,6 +179,13 @@ const allCategories: Category[] = [
     filters: [],
   },
   simple(
+    "regalos",
+    "Regalos",
+    "Regalos de Pamplona",
+    "Pulseras de San Fermín de Pampum y otros detalles de Pamplona para regalar.",
+    "Pulsera roja de cuentas de cristal con un pañuelico de San Fermín",
+  ),
+  simple(
     "verduras",
     "Verduras",
     "Verduras de Navarra",

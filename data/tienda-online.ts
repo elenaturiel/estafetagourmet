@@ -41,6 +41,8 @@ export const CATEGORIAS_ONLINE: Record<string, string> = {
   licores: "https://ecommerce.estafetagourmet.com/commerce/tienda-gourmet?l=1&d=12",
   chocolates: "https://ecommerce.estafetagourmet.com/commerce/tienda-gourmet?l=1&d=13",
   lotes: "https://ecommerce.estafetagourmet.com/commerce/tienda-gourmet?l=1&d=14",
+  // Regalos (pulseras de San Fermín de Pampum…): la misma página que abre «REGALOS» en el menú de la tienda online.
+  regalos: "https://ecommerce.estafetagourmet.com/commerce/tienda-gourmet/1409",
 };
 
 /** Dónde se compra un producto de esta categoría: su página en la tienda online (o la tienda entera). */

@@ -8,8 +8,8 @@ import { ChristmasShopBanner } from "@/components/shop/ChristmasShopBanner";
 import { OnlineShopBanner } from "@/components/shop/OnlineShopBanner";
 
 /**
- * Todas las categorías: en móvil, una cuadrícula de tres columnas; en
- * escritorio, dos filas de 7.
+ * Todas las categorías: en móvil, filas de tres; en escritorio, filas de 8
+ * (la última, centrada).
  */
 export async function CategoriesSection() {
   const [categories, t] = await Promise.all([getCategories(), getT()]);
@@ -23,10 +23,13 @@ export async function CategoriesSection() {
       />
       <ul
         data-reveal-stagger
-        className="grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 lg:grid-cols-7 lg:gap-x-5 lg:gap-y-8"
+        className="flex flex-wrap justify-center gap-x-3 gap-y-5 lg:gap-x-5 lg:gap-y-8"
       >
         {categories.map((c) => (
-          <li key={c.slug}>
+          <li
+            key={c.slug}
+            className="w-[calc((100%-1.5rem)/3)] sm:w-[calc((100%-2.25rem)/4)] lg:w-[calc((100%-8.75rem)/8)]"
+          >
             <CategoryCard category={c} size="sm" />
           </li>
         ))}
