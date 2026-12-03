@@ -26,7 +26,7 @@ export const shop = defineMessages({
       title: "Categorías",
       close: "Cerrar",
       soon: "· pronto",
-      groups: { comida: "Comida", bebida: "Bebida", lotes: "Lotes" },
+      groups: { comida: "Comida", bebida: "Bebida", lotes: "Lotes y regalos" },
       sections: {
         "Quesos y embutidos": "Quesos y embutidos",
         "Conservas y verduras": "Conservas y verduras",
@@ -146,7 +146,7 @@ export const shop = defineMessages({
       title: "Categories",
       close: "Close",
       soon: "· soon",
-      groups: { comida: "Food", bebida: "Drinks", lotes: "Gift sets" },
+      groups: { comida: "Food", bebida: "Drinks", lotes: "Gift sets & gifts" },
       sections: {
         "Quesos y embutidos": "Cheeses and cured meats",
         "Conservas y verduras": "Tinned goods and vegetables",
@@ -266,7 +266,7 @@ export const shop = defineMessages({
       title: "Catégories",
       close: "Fermer",
       soon: "· bientôt",
-      groups: { comida: "Épicerie", bebida: "Boissons", lotes: "Coffrets" },
+      groups: { comida: "Épicerie", bebida: "Boissons", lotes: "Coffrets et cadeaux" },
       sections: {
         "Quesos y embutidos": "Fromages et charcuteries",
         "Conservas y verduras": "Conserves et légumes",
