@@ -31,7 +31,7 @@ export const categoryGroups: CategoryGroupConfig[] = [
   },
   {
     slug: "lotes",
-    name: "Lotes",
-    sections: [{ categories: ["lotes"] }],
+    name: "Lotes y regalos",
+    sections: [{ categories: ["lotes", "regalos"] }],
   },
 ];

@@ -87,14 +87,14 @@ export const site = {
 
   shipping: {
     leadTime: "24–48 h",
-    freeShippingFrom: "70",
+    freeShippingFrom: "100",
     /**
      * Mismo importe como número (euros) para la barra de progreso de la cesta
      * ("Te faltan X € para el envío gratis") y el cálculo del envío.
      */
-    freeShippingThreshold: 70 as number | null,
+    freeShippingThreshold: 100 as number | null,
     /** Precio del envío (IVA incluido) para pedidos de hasta `maxWeightKg`. */
-    cost: 5.95,
+    cost: 6.95,
     /** Por encima de este peso el precio del envío es a consultar. */
     maxWeightKg: 5,
     /** Destinos a los que no se envía. */

@@ -1,7 +1,8 @@
 import { CheckCircleIcon, PinIcon, TruckIcon } from "@/components/ui/icons";
 import { site } from "@/data/site";
+import { formatPrice } from "@/lib/format";
 import { fmt } from "@/lib/i18n/config";
-import { getT } from "@/lib/i18n/server";
+import { getLocale, getT } from "@/lib/i18n/server";
 
 /** "Por qué comprar aquí": tres promesas con número grande. */
 export async function PromiseSection() {
@@ -11,7 +12,7 @@ export async function PromiseSection() {
     {
       Icon: TruckIcon,
       title: fmt(t.home, { lead: site.shipping.leadTime }),
-      text: fmt(t.homeText, { noDelivery: (await getT()).common.site.noDelivery, from: site.shipping.freeShippingFrom }),
+      text: fmt(t.homeText, { noDelivery: (await getT()).common.site.noDelivery, from: site.shipping.freeShippingFrom, cost: formatPrice(site.shipping.cost, await getLocale()) }),
     },
     { Icon: PinIcon, title: t.pickup, text: fmt(t.pickupText, { street: site.address.street }) },
   ];

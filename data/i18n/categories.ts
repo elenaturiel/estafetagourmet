@@ -63,6 +63,10 @@ const TEXTS: Record<string, T2> = {
     en: { name: "Gift sets", title: "Gift sets", intro: "Sets with the best of the shop, ready to enjoy or give as a gift.", alt: "Gift set with txistorra, asparagus, peppers and wine" },
     fr: { name: "Coffrets", title: "Coffrets", intro: "Coffrets avec le meilleur de la boutique, prêts à savourer ou à offrir.", alt: "Coffret avec txistorra, asperges, poivrons et vin" },
   },
+  regalos: {
+    en: { name: "Gifts", title: "Gifts from Pamplona", intro: "San Fermín bracelets by Pampum and other little gifts from Pamplona.", alt: "Red glass bead bracelet with a San Fermín neckerchief charm" },
+    fr: { name: "Cadeaux", title: "Cadeaux de Pampelune", intro: "Bracelets de San Fermín de Pampum et autres petits cadeaux de Pampelune.", alt: "Bracelet de perles de verre rouges avec un foulard de San Fermín" },
+  },
 };
 
 /** Categorías con textos de buscador propios (las demás los generan con una plantilla). */
