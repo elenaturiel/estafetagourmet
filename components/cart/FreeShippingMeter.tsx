@@ -21,7 +21,7 @@ export function FreeShippingMeter({ subtotal }: { subtotal: number | null }) {
       </p>
     );
   }
-  // Gratis solo si la compra SUPERA el umbral: con 70 € justos aún falta un céntimo.
+  // Gratis solo si la compra SUPERA el umbral: con 100 € justos aún falta un céntimo.
   const free = subtotal > threshold;
   const left = Math.max(0.01, threshold - subtotal);
   const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
