@@ -12,7 +12,7 @@ export function shippingCost(subtotal: number): number {
 
 type Msgs = Pick<Dictionary["cart"], "shippingSummary" | "shippingArea">;
 
-/** "5,95 € hasta 5 kg; gratis en compras de más de 70 €. Más de 5 kg: precio a consultar." */
+/** "6,95 € hasta 5 kg; gratis en compras de más de 100 €. Más de 5 kg: precio a consultar." */
 export function shippingSummary(t: Msgs, locale: Locale): string {
   return fmt(t.shippingSummary, { cost: formatPrice(cost, locale), kg: maxWeightKg, from: freeShippingFrom });
 }
