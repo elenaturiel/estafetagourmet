@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { CATEGORIAS_ONLINE, TIENDA_ONLINE, TIENDA_ONLINE_ACTIVA } from "./data/tienda-online";
 import { MERGED_CATEGORIES, movedProducts, removedProducts, renamedProducts } from "./data/removed-products";
+import { localeRedirects, localeRewrites } from "./lib/i18n/routing";
 
 /**
  * Dominio canónico.
@@ -113,7 +114,12 @@ const nextConfig: NextConfig = {
       // Con la tienda online operativa (TIENDA_ONLINE_ACTIVA), /tienda y /tienda/aceites llevan a ella.
       ...(TIENDA_ONLINE_ACTIVA ? tiendaOnlineRedirects() : []),
       ...canonicalHostRedirects(),
+      // Las últimas: las de arriba valen antes de decidir el idioma.
+      ...localeRedirects(),
     ];
+  },
+  async rewrites() {
+    return { beforeFiles: localeRewrites(), afterFiles: [], fallback: [] };
   },
 };
 

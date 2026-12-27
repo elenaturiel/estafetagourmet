@@ -12,7 +12,7 @@ function refresh(path: string) {
 
 /**
  * Webhook de Sanity: cuando la dueña publica o cambia una entrada, Sanity
- * llama aquí y la web se actualiza al momento (sin esperar los 5 minutos).
+ * llama aquí y la web se actualiza al momento (sin esperar las 12 horas).
  * Se configura en sanity.io/manage → API → Webhooks (ver README).
  */
 export async function POST(req: NextRequest) {

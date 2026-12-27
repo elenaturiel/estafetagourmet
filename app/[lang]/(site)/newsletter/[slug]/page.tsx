@@ -20,8 +20,8 @@ import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
 
-// Los boletines nuevos del panel se generan al visitarlos y se refrescan cada 5 minutos.
-export const revalidate = 300;
+// Los boletines nuevos del panel se generan al visitarlos y se refrescan cada 12 horas (o al momento al publicar).
+export const revalidate = 43200;
 
 export async function generateStaticParams() {
   return (await getNewsletters()).map((n) => ({ slug: n.slug }));

@@ -20,8 +20,8 @@ const staticPaths = [
   "/cookies",
 ];
 
-/** Se regenera cada 5 minutos. */
-export const revalidate = 300;
+/** Se regenera cada 12 horas (y al momento al publicar desde el panel). */
+export const revalidate = 43200;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [categories, products, newsletters, posts] = await Promise.all([

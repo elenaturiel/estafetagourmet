@@ -159,7 +159,7 @@ Por dentro las entradas se guardan en Sanity (el panel usa `SANITY_WRITE_TOKEN`,
 5. En **Members**, invita a la dueña con su correo y rol **Editor** (o **Administrator** si también gestionará el proyecto). Nadie más necesita acceso.
 6. Vuelve a publicar la web en Vercel. Ya puede entrar en `/admin`.
 
-**Publicación al momento (recomendado).** Sin este paso, las entradas nuevas tardan hasta 5 minutos en aparecer.
+**Publicación al momento (recomendado).** Sin este paso, las entradas nuevas escritas en Sanity Studio tardan hasta 12 horas en aparecer (las del panel `/admin` salen al momento).
 
 1. Inventa una clave larga y añádela en Vercel como `SANITY_REVALIDATE_SECRET`.
 2. En sanity.io/manage → **API → Webhooks → Create webhook**:
@@ -212,7 +212,7 @@ Después de cambiar una variable en Vercel hay que volver a publicar (Redeploy).
 
 La web está en **español** (sin prefijo, `/tienda`), **inglés** (`/en/tienda`) y **francés** (`/fr/tienda`). Las direcciones de las páginas y de los productos son las mismas en los tres idiomas; el selector ES · EN · FR de la cabecera (y del menú móvil) lleva a la misma página en el otro idioma.
 
-- **Cómo funciona:** `proxy.ts` sirve el español desde `/es` por dentro y redirige `/es/...` a la versión sin prefijo. Todas las páginas están en `app/[lang]/`. El panel `/admin` y la API no cambian.
+- **Cómo funciona:** las reglas de `lib/i18n/routing.ts` (usadas en `next.config.ts`) sirven el español desde `/es` por dentro y redirigen `/es/...` a la versión sin prefijo. No usan `proxy.ts` a propósito: así las visitas a páginas estáticas no gastan CPU en Vercel. Todas las páginas están en `app/[lang]/`. El panel `/admin` y la API no cambian.
 - **Textos de la interfaz:** `lib/i18n/messages/*.ts`, un archivo por zona (cabecera, portada, tienda, cesta, formularios, páginas, legales) con los tres idiomas juntos. Para cambiar o añadir un texto, escríbelo en `es`, `en` y `fr` (el editor avisa si falta alguno). En servidor se usa `const t = await getT()` y en componentes de cliente `useT()`.
 - **Enlaces:** usa siempre `Link` de `components/ui/Link.tsx` (añade el prefijo del idioma solo).
 - **Contenidos del catálogo:** `data/i18n/` — categorías, nombres y descripciones de productos (por dirección del producto), fichas técnicas (por el texto original en español), lotes, maridajes e ideas de regalo. Si un producto nuevo no tiene traducción, se muestra en español hasta que se añada aquí.

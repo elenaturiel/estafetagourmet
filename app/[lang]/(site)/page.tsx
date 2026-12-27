@@ -27,8 +27,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return { ...base, title: { absolute: t.common.site.titleDefault } };
 }
 
-/** La portada muestra las últimas entradas del blog: se refresca cada 5 minutos. */
-export const revalidate = 300;
+/** La portada muestra las últimas entradas del blog: se refresca cada 12 horas, o al momento al publicar desde el panel. */
+export const revalidate = 43200;
 
 export default async function Home() {
   const [featuredLot] = await getProducts({ category: "lotes" });

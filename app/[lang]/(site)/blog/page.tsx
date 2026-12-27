@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** Las entradas y boletines nuevos del panel aparecen sin volver a publicar la web. */
-export const revalidate = 300;
+export const revalidate = 43200;
 
 /** Blog y newsletter en una sola página: artículos, boletines y suscripción. */
 export default async function BlogPage() {
