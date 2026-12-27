@@ -12,12 +12,15 @@ const builder = isSanityConfigured ? createImageUrlBuilder({ projectId, dataset 
 
 /**
  * Consulta a Sanity con caché de Next: los datos se guardan y se refrescan
- * cada 5 minutos, o al momento si Sanity avisa por el webhook
- * (app/api/revalidate).
+ * cada 12 horas, o al momento al publicar desde /admin o si Sanity avisa por
+ * el webhook (app/api/revalidate).
+ *
+ * No bajar a minutos: cada regeneración gasta ~0,7 s de CPU en Vercel y el
+ * plan gratuito solo incluye 4 horas al mes.
  */
 export async function sanityFetch<T>(query: string, params: QueryParams = {}, tag = "post"): Promise<T | null> {
   if (!client) return null;
-  return client.fetch<T>(query, params, { next: { revalidate: 300, tags: [tag] } });
+  return client.fetch<T>(query, params, { next: { revalidate: 43200, tags: [tag] } });
 }
 
 export function sanityImageUrl(source: unknown, width = 1600): string | undefined {

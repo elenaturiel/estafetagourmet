@@ -22,7 +22,7 @@ type Params = { params: Promise<{ slug: string }> };
 const cinzel = Cinzel({ subsets: ["latin"], weight: ["500"], display: "swap" });
 
 /** Las entradas nuevas del panel aparecen sin volver a publicar la web. */
-export const revalidate = 300;
+export const revalidate = 43200;
 
 export async function generateStaticParams() {
   const posts = await getPosts();
