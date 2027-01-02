@@ -1,6 +1,6 @@
 "use client";
 
-import { TIENDA_NAVIDAD_DULCES, TIENDA_NAVIDAD_LOTES } from "@/data/tienda-online";
+import { PROMO_2X1_DULCES, TIENDA_NAVIDAD_DULCES, TIENDA_NAVIDAD_LOTES } from "@/data/tienda-online";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n/client";
 
@@ -58,7 +58,8 @@ function TurronIcon() {
 
 /**
  * «La tienda de la Navidad»: banner de temporada, en verde con ramitas de acebo,
- * con dos botones (Lotes y Dulces navideños) a la tienda online.
+ * con dos botones (Lotes y Dulces navideños) a la tienda online. Con
+ * PROMO_2X1_DULCES, el de dulces lleva la etiqueta «2x1» y se explica la oferta.
  */
 export function ChristmasShopBanner({ className }: { className?: string }) {
   const t = useT().common.christmasShop;
@@ -78,19 +79,30 @@ export function ChristmasShopBanner({ className }: { className?: string }) {
         <p className="eyebrow text-dorado">{t.eyebrow}</p>
         <p className="mt-1 font-serif text-[26px] leading-tight lg:text-[34px]">{t.title}</p>
         <p className="mt-1.5 max-w-xl text-[15px] leading-[1.5] text-white/90 lg:text-[16px]">{t.text}</p>
+        {PROMO_2X1_DULCES ? (
+          <p className="mt-3 inline-flex max-w-xl items-center gap-2.5 rounded-2xl bg-dorado px-3.5 py-2 text-[15px] leading-snug font-semibold text-[#1d4a32] lg:text-[16px]">
+            <span className="shrink-0 rounded-full bg-[#c8242f] px-2.5 py-0.5 font-serif text-[18px] font-bold text-white">2x1</span>
+            {t.promo2x1}
+          </p>
+        ) : null}
       </div>
       <div className="relative flex shrink-0 flex-col gap-3 sm:mr-28 lg:mr-40">
         {[
-          { href: TIENDA_NAVIDAD_LOTES, label: t.lots, icon: <GiftIcon /> },
-          { href: TIENDA_NAVIDAD_DULCES, label: t.sweets, icon: <TurronIcon /> },
+          { href: TIENDA_NAVIDAD_LOTES, label: t.lots, icon: <GiftIcon />, promo: false },
+          { href: TIENDA_NAVIDAD_DULCES, label: t.sweets, icon: <TurronIcon />, promo: PROMO_2X1_DULCES },
         ].map((b) => (
           <a
             key={b.label}
             href={b.href}
-            className="inline-flex min-h-[64px] items-center gap-3 rounded-full border-2 border-dorado bg-[#2e6b47] py-2 pr-7 pl-2.5 font-serif text-[22px] font-semibold text-white shadow-[0_6px_16px_-8px_rgba(0,0,0,0.6)] hover:bg-[#3a7d54] lg:text-[24px]"
+            className="relative inline-flex min-h-[64px] items-center gap-3 rounded-full border-2 border-dorado bg-[#2e6b47] py-2 pr-7 pl-2.5 font-serif text-[22px] font-semibold text-white shadow-[0_6px_16px_-8px_rgba(0,0,0,0.6)] hover:bg-[#3a7d54] lg:text-[24px]"
           >
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-papel">{b.icon}</span>
             {b.label}
+            {b.promo ? (
+              <span className="absolute -top-3 -right-3 rotate-12 rounded-full border-2 border-white bg-[#c8242f] px-2.5 py-1 font-sans text-[15px] leading-none font-bold text-white shadow-md">
+                2x1
+              </span>
+            ) : null}
           </a>
         ))}
       </div>

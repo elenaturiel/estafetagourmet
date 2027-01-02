@@ -14,11 +14,19 @@ export const TIENDA_ONLINE_ORIGEN = "https://ecommerce.estafetagourmet.com";
 export const TIENDA_ONLINE = "https://ecommerce.estafetagourmet.com/commerce/page/1500002";
 
 /** «La tienda de la Navidad» (banner de temporada): las categorías de Navidad de la tienda online. */
-export const TIENDA_NAVIDAD = "https://ecommerce.estafetagourmet.com/commerce/tienda-gourmet?l=1&d=15";
+export const TIENDA_NAVIDAD = "https://ecommerce.estafetagourmet.com/commerce/tienda-gourmet/440";
 
 /** Botones del banner de Navidad: Lotes y Dulces navideños. */
 export const TIENDA_NAVIDAD_LOTES = "https://ecommerce.estafetagourmet.com/commerce/tienda-gourmet/439";
 export const TIENDA_NAVIDAD_DULCES = TIENDA_NAVIDAD;
+
+/**
+ * Promoción «2x1 en dulces de Navidad» (banner de Navidad): en true, el botón
+ * «Dulces navideños» lleva la etiqueta 2x1 y el banner explica la oferta.
+ * OJO: el descuento lo aplica la tienda online (promoción creada en HIOPOS);
+ * enciéndelo solo cuando esa promoción esté activa.
+ */
+export const PROMO_2X1_DULCES = true;
 
 /**
  * Categorías que se compran en la tienda online: slug de la categoría

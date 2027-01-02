@@ -100,6 +100,7 @@ export const common = defineMessages({
       text: "Lotes, vinos, dulces y todo lo que necesitas para tu mesa de Navidad, con lo mejor de Navarra.",
       lots: "Lotes",
       sweets: "Dulces navideños",
+      promo2x1: "En dulces navideños: llévate 2 y paga solo el más caro.",
     },
     onlineShop: {
       title: "¡Nuestra tienda online ya está operativa!",
@@ -234,6 +235,7 @@ export const common = defineMessages({
       text: "Gift sets, wines, sweets and everything you need for your Christmas table, with the best of Navarre.",
       lots: "Gift sets",
       sweets: "Christmas sweets",
+      promo2x1: "On Christmas sweets: buy 2 and pay only for the dearer one.",
     },
     onlineShop: {
       title: "Our online store is now open!",
@@ -368,6 +370,7 @@ export const common = defineMessages({
       text: "Coffrets, vins, douceurs et tout ce qu'il faut pour votre table de Noël, avec le meilleur de la Navarre.",
       lots: "Coffrets",
       sweets: "Douceurs de Noël",
+      promo2x1: "Sur les douceurs de Noël : achetez-en 2, ne payez que la plus chère.",
     },
     onlineShop: {
       title: "Notre boutique en ligne est ouverte !",
